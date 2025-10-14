@@ -36,7 +36,7 @@
 		"zod": "catalog:"
 	},
 	"devDependencies": {
-		"@cloudflare/vite-plugin": "^1.13.8",
+		"@cloudflare/vite-plugin": "^1.13.13",
 		"@repo/tsconfig": "workspace:*",
 		"@tanstack/react-router-devtools": "catalog:frontend",
 		"@testing-library/dom": "^10.4.0",

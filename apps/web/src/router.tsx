@@ -1,6 +1,6 @@
 import { createRouter as createTanStackRouter } from '@tanstack/react-router'
 import Loader from './components/loader'
-import './index.css'
+// import './index.css'
 
 import type { ZeroClient } from '@repo/core/zero/types.ts'
 import { routeTree } from './routeTree.gen'

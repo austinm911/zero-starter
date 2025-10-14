@@ -10,53 +10,33 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ApiMutateRouteImport } from './routes/api/mutate'
-import { Route as ApiGetQueriesRouteImport } from './routes/api/get-queries'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiMutateRoute = ApiMutateRouteImport.update({
-  id: '/api/mutate',
-  path: '/api/mutate',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiGetQueriesRoute = ApiGetQueriesRouteImport.update({
-  id: '/api/get-queries',
-  path: '/api/get-queries',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/api/get-queries': typeof ApiGetQueriesRoute
-  '/api/mutate': typeof ApiMutateRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/api/get-queries': typeof ApiGetQueriesRoute
-  '/api/mutate': typeof ApiMutateRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/api/get-queries': typeof ApiGetQueriesRoute
-  '/api/mutate': typeof ApiMutateRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/get-queries' | '/api/mutate'
+  fullPaths: '/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/get-queries' | '/api/mutate'
-  id: '__root__' | '/' | '/api/get-queries' | '/api/mutate'
+  to: '/'
+  id: '__root__' | '/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  ApiGetQueriesRoute: typeof ApiGetQueriesRoute
-  ApiMutateRoute: typeof ApiMutateRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -68,27 +48,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/mutate': {
-      id: '/api/mutate'
-      path: '/api/mutate'
-      fullPath: '/api/mutate'
-      preLoaderRoute: typeof ApiMutateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/get-queries': {
-      id: '/api/get-queries'
-      path: '/api/get-queries'
-      fullPath: '/api/get-queries'
-      preLoaderRoute: typeof ApiGetQueriesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  ApiGetQueriesRoute: ApiGetQueriesRoute,
-  ApiMutateRoute: ApiMutateRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

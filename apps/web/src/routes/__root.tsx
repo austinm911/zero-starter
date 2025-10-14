@@ -6,7 +6,6 @@ import {
 	Scripts,
 } from '@tanstack/react-router'
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
-import { Providers } from '@/components/providers'
 import type { RouterContext } from '@/router'
 import Header from '../components/header'
 import appCss from '../index.css?url'
@@ -45,9 +44,7 @@ function RootDocument() {
 			<body>
 				<div className='grid h-svh grid-rows-[auto_1fr]'>
 					<Header />
-					<Providers>
-						<Outlet />
-					</Providers>
+					<Outlet />
 				</div>
 				<Toaster richColors />
 				<TanStackRouterDevtools position='bottom-left' />
