@@ -1,0 +1,47 @@
+{
+	"name": "@repo/core",
+	"type": "module",
+	"exports": {
+		"./*": "./src/*",
+		"./alchemy": "./alchemy.run.ts",
+		"./auth/*": "./src/auth/*"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"check": "biome check --write",
+		"clean": "rm -rf node_modules .turbo dist .alchemy",
+		"db:generate": "dotenvx run -f ../../.env -- drizzle-kit generate",
+		"db:migrate": "dotenvx run -f ../../.env -- drizzle-kit migrate",
+		"db:push": "dotenvx run -f ../../.env -- drizzle-kit push",
+		"db:studio": "dotenvx run -f ../../.env -- drizzle-kit studio",
+		"deploy": "dotenvx run -f ../../.env -- alchemy deploy --app core",
+		"destroy": "dotenvx run -f ../../.env -- alchemy destroy --app core",
+		"dev:backend": "dotenvx run -f ../../.env -- alchemy dev --app core",
+		"dev:zero": "dotenvx run -f ../../.env -- zero-cache-dev -p src/zero/permissions.ts",
+		"format": "biome format --write .",
+		"lint": "biome lint",
+		"typecheck": "tsc --noEmit",
+		"zero:generate": "drizzle-zero generate -c ./src/zero/config.ts -format -o ./src/zero/schema.gen.ts"
+	},
+	"dependencies": {
+		"@repo/env": "workspace:*",
+		"@rocicorp/zero": "catalog:",
+		"alchemy": "catalog:",
+		"better-auth": "catalog:",
+		"drizzle-kit": "catalog:backend",
+		"drizzle-orm": "catalog:backend",
+		"drizzle-zero": "catalog:backend",
+		"effect": "catalog:",
+		"pg": "catalog:backend",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@cloudflare/workers-types": "catalog:types",
+		"@repo/tsconfig": "workspace:*",
+		"@turbo/gen": "catalog:utilities",
+		"@types/bun": "catalog:types",
+		"@types/pg": "catalog:types",
+		"tsdown": "catalog:utilities",
+		"typescript": "catalog:types"
+	}
+}

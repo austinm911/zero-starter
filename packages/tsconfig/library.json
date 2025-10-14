@@ -1,0 +1,25 @@
+{
+	"$schema": "https://json.schemastore.org/tsconfig",
+	"display": "Library (Project References)",
+	"extends": "./base.json",
+	"compilerOptions": {
+		"composite": true,
+		"skipLibCheck": true,
+		"incremental": true,
+		"declaration": true,
+		"declarationMap": true,
+		"outDir": "./dist",
+		"noEmit": false,
+		"emitDeclarationOnly": true,
+		"module": "ESNext"
+	},
+	"include": ["src/**/*"],
+	"exclude": [
+		"node_modules",
+		"dist",
+		"**/*.test.ts",
+		"**/*.test.tsx",
+		"**/*.spec.ts",
+		"**/*.spec.tsx"
+	]
+}

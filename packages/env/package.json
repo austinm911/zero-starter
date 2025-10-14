@@ -1,0 +1,32 @@
+{
+	"name": "@repo/env",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		"./client": "./src/client.ts",
+		"./server": "./src/server.ts",
+		"./alchemy": "./src/alchemy.ts"
+	},
+	"scripts": {
+		"dev:backend": "alchemy dev --env-file ../../.env",
+		"build": "tsc --emitDeclarationOnly",
+		"check": "biome check --write",
+		"clean": "rm -rf node_modules .turbo dist",
+		"format": "biome format --write .",
+		"lint": "biome lint",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"alchemy": "catalog:",
+		"effect": "catalog:"
+	},
+	"devDependencies": {
+		"@repo/tsconfig": "workspace:*",
+		"@turbo/gen": "catalog:utilities",
+		"@types/bun": "catalog:types",
+		"@cloudflare/workers-types": "catalog:types",
+		"typescript": "catalog:types",
+		"vite": "catalog:frontend"
+	}
+}

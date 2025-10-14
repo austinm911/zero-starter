@@ -1,0 +1,47 @@
+{
+	"$schema": "https://turbo.build/schema.json",
+	"tasks": {
+		"build": {
+			"dependsOn": ["^build"],
+			"inputs": ["$TURBO_DEFAULT$", ".env*"],
+			"outputs": ["dist/**"]
+		},
+		"dev": {
+			"cache": false,
+			"persistent": true,
+			"with": ["dev:backend", "dev:frontend"]
+		},
+		"dev:db": {
+			"cache": false,
+			"persistent": true
+		},
+		"dev:backend": {
+			"cache": false,
+			"persistent": true
+		},
+		"dev:frontend": {
+			"cache": false,
+			"persistent": true
+		},
+		"dev:zero": {
+			"cache": false,
+			"persistent": true
+		},
+		"db:push": {
+			"cache": false
+		},
+		"db:generate": {
+			"cache": false
+		},
+		"db:migrate": {
+			"cache": false
+		},
+		"typecheck": {
+			"dependsOn": ["^typecheck"]
+		},
+		"zero:generate": {
+			"cache": false
+		}
+	},
+	"ui": "tui"
+}

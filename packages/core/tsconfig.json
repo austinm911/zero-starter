@@ -1,0 +1,18 @@
+{
+	"extends": "@repo/tsconfig/library.json",
+	"compilerOptions": {
+		"baseUrl": ".",
+		"paths": {
+			"@/*": [
+				"src/*"
+			],
+			"@/alchemy": [
+				"alchemy.run.ts"
+			],
+		}
+	},
+	"include": [
+		"src",
+		"zero"
+	]
+}

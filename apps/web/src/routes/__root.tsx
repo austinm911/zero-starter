@@ -1,0 +1,58 @@
+import { Toaster } from '@repo/ui/features/ui/sonner'
+import {
+	createRootRouteWithContext,
+	HeadContent,
+	Outlet,
+	Scripts,
+} from '@tanstack/react-router'
+import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
+import { Providers } from '@/components/providers'
+import type { RouterContext } from '@/router'
+import Header from '../components/header'
+import appCss from '../index.css?url'
+
+export const Route = createRootRouteWithContext<RouterContext>()({
+	head: () => ({
+		meta: [
+			{
+				charSet: 'utf-8',
+			},
+			{
+				name: 'viewport',
+				content: 'width=device-width, initial-scale=1',
+			},
+			{
+				title: 'My App',
+			},
+		],
+		links: [
+			{
+				rel: 'stylesheet',
+				href: appCss,
+			},
+		],
+	}),
+
+	component: RootDocument,
+})
+
+function RootDocument() {
+	return (
+		<html lang='en' className='dark'>
+			<head>
+				<HeadContent />
+			</head>
+			<body>
+				<div className='grid h-svh grid-rows-[auto_1fr]'>
+					<Header />
+					<Providers>
+						<Outlet />
+					</Providers>
+				</div>
+				<Toaster richColors />
+				<TanStackRouterDevtools position='bottom-left' />
+				<Scripts />
+			</body>
+		</html>
+	)
+}

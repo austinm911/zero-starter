@@ -1,0 +1,16 @@
+{
+	"extends": "./packages/tsconfig/base.json",
+	"include": [
+		"scripts/**/*.ts"
+	],
+	"exclude": [
+		"node_modules",
+		"dist",
+		"build",
+		".next",
+		".turbo",
+		"**/*test*",
+		"**/*.test.*",
+		"**/*.spec.*"
+	]
+}

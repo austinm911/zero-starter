@@ -1,0 +1,59 @@
+{
+	"name": "@repo/ui",
+	"private": true,
+	"type": "module",
+	"exports": {
+		"./globals.css": "./src/styles/globals.css",
+		"./lib/*": "./src/lib/*.ts",
+		"./features/*": "./src/features/*.tsx",
+		"./hooks/*": "./src/hooks/*.ts",
+		"./icons": "./src/lib/icons.tsx"
+	},
+	"scripts": {
+		"build": "tsc --emitDeclarationOnly",
+		"build:watch": "tsc --emitDeclarationOnly --watch",
+		"check": "biome check --write",
+		"clean": "rm -rf node_modules .turbo dist",
+		"colorwind": "bunx colorwindcss@latest ./src/styles/globals.css",
+		"format": "biome format --write .",
+		"lint": "biome lint",
+		"shadcn": "bunx shadcn@latest add",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@repo/env": "workspace:*",
+		"@radix-ui/react-slot": "^1.2.3",
+		"@tanstack/react-form": "catalog:frontend",
+		"@tanstack/react-router": "catalog:frontend",
+		"@vitejs/plugin-react": "catalog:frontend",
+		"better-auth": "catalog:",
+		"class-variance-authority": "^0.7.1",
+		"clsx": "catalog:ui",
+		"cmdk": "^1.1.1",
+		"effect": "catalog:",
+		"lucide-react": "catalog:ui",
+		"motion": "^12.23.24",
+		"next-themes": "catalog:ui",
+		"radix-ui": "catalog:ui",
+		"react": "catalog:frontend",
+		"react-currency-input-field": "^4.0.1",
+		"react-day-picker": "9.11.1",
+		"react-dom": "catalog:frontend",
+		"sonner": "catalog:ui",
+		"tailwind-merge": "catalog:ui",
+		"vaul": "^1.1.2",
+		"vite": "catalog:frontend",
+		"vite-tsconfig-paths": "catalog:frontend"
+	},
+	"devDependencies": {
+		"@storybook/react-vite": "catalog:frontend",
+		"@tailwindcss/vite": "catalog:ui",
+		"@turbo/gen": "catalog:utilities",
+		"@types/react": "catalog:types",
+		"@types/react-dom": "catalog:types",
+		"typescript": "catalog:types",
+		"@repo/tsconfig": "workspace:*",
+		"tailwindcss": "catalog:ui",
+		"tw-animate-css": "catalog:ui"
+	}
+}

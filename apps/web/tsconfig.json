@@ -1,0 +1,21 @@
+{
+	"extends": "@repo/tsconfig/base.json",
+	"compilerOptions": {
+		"outDir": "dist",
+		"baseUrl": ".",
+		"paths": {
+			"@/*": [
+				"src/*"
+			],
+			"@/alchemy": [
+				"alchemy.run.ts"
+			]
+		}
+	},
+	"include": [
+		"src",
+		"scripts",
+		"env.d.ts",
+		"vite.config.ts"
+	]
+}
