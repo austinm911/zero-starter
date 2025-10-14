@@ -4,38 +4,24 @@
 
 These issues can easily be ran into by running `bun run dotenvx run -f ../../.env -- vite dev;` from apps/web. You can run `bun dev` to run the full setup with Cloudflare-vite-plugin through Alchemy.
 
-### __filename is not defined
-
-[__filename not defined on dev with vite-plugin](https://github.com/cloudflare/workers-sdk/issues/9027)
-
-This error appears due to `apps/web/src/routes/api/mutate.ts` importing `PushProcessor` or something else related to `@rocicorp/zero/pg` or `@rocicorp/zero-sqlite3`.
+### Maximum call stack size exceeded
 
 ```ts
-// Go to vite.config.ts and turn off the define
-[vite] Internal server error: __filename is not defined
-      at async ProxyServer.fetch (file:///Users/am/Coding/starters/zero-starter/node_modules/.bun/miniflare@4.20251008.0/node_modules/miniflare/src/workers/core/proxy.worker.ts:174:11)
-
-//  With the define turned on  there will be a larger stack trace of the error
-9:25:37 AM [vite] vite.config.ts changed, restarting server...
-Using vars defined in process.env
-The latest compatibility date supported by the installed Cloudflare Workers Runtime is "2025-10-08",
-but you've requested "2025-10-11". Falling back to "2025-10-08"...
-9:25:37 AM [vite] server restarted.
-Error: Could not find module root given file: "/Users/am/Coding/starters/zero-starter/apps/web/node_modules/.vite/deps_ssr/chunk-67FOXOHE.js?v=8b65a7ba". Do you have a `package.json` file? 
-    at bindings.getRoot (/Users/am/Coding/starters/zero-starter/apps/web/node_modules/.vite/deps_ssr/chunk-67FOXOHE.js:500:17)
+RangeError: Maximum call stack size exceeded
+    at renderElement (/Users/am/Coding/starters/zero-starter/apps/web/node_modules/.vite/deps_ssr/react-dom_server.js:3996:29)
     ... 8 lines matching cause stack trace ...
-    at CustomModuleRunner.cachedRequest (workers/runner-worker.js:1113:73) {
-  cause: Error: Could not find module root given file: "/Users/am/Coding/starters/zero-starter/apps/web/node_modules/.vite/deps_ssr/chunk-67FOXOHE.js?v=8b65a7ba". Do you have a `package.json` file? 
-      at bindings.getRoot (/Users/am/Coding/starters/zero-starter/apps/web/node_modules/.vite/deps_ssr/chunk-67FOXOHE.js:500:17)
-      at bindings (/Users/am/Coding/starters/zero-starter/apps/web/node_modules/.vite/deps_ssr/chunk-67FOXOHE.js:427:37)
-      at ../../node_modules/.bun/@rocicorp+zero-sqlite3@1.0.11/node_modules/@rocicorp/zero-sqlite3/lib/database.js (/Users/am/Coding/starters/zero-starter/apps/web/node_modules/.vite/deps_ssr/chunk-67FOXOHE.js:1052:57)
-      at __require2 (/Users/am/Coding/starters/zero-starter/apps/web/node_modules/.vite/deps_ssr/chunk-E5EEIGMK.js:17:50)
-      at ../../node_modules/.bun/@rocicorp+zero-sqlite3@1.0.11/node_modules/@rocicorp/zero-sqlite3/lib/index.js (/Users/am/Coding/starters/zero-starter/apps/web/node_modules/.vite/deps_ssr/chunk-67FOXOHE.js:1070:23)
-      at __require2 (/Users/am/Coding/starters/zero-starter/apps/web/node_modules/.vite/deps_ssr/chunk-E5EEIGMK.js:17:50)
-      at /Users/am/Coding/starters/zero-starter/apps/web/node_modules/.vite/deps_ssr/chunk-67FOXOHE.js:13161:35
-      at Object.runInlinedModule (workers/runner-worker.js:1403:4)
-      at CustomModuleRunner.directRequest (workers/runner-worker.js:1206:59)
-      at CustomModuleRunner.cachedRequest (workers/runner-worker.js:1113:73),
+    at retryNode (/Users/am/Coding/starters/zero-starter/apps/web/node_modules/.vite/deps_ssr/react-dom_server.js:4946:43) {
+  cause: RangeError: Maximum call stack size exceeded
+      at renderElement (/Users/am/Coding/starters/zero-starter/apps/web/node_modules/.vite/deps_ssr/react-dom_server.js:3996:29)
+      at retryNode (/Users/am/Coding/starters/zero-starter/apps/web/node_modules/.vite/deps_ssr/react-dom_server.js:4946:43)
+      at renderNodeDestructive (/Users/am/Coding/starters/zero-starter/apps/web/node_modules/.vite/deps_ssr/react-dom_server.js:4906:270)
+      at finishFunctionComponent (/Users/am/Coding/starters/zero-starter/apps/web/node_modules/.vite/deps_ssr/react-dom_server.js:3993:238)
+      at renderElement (/Users/am/Coding/starters/zero-starter/apps/web/node_modules/.vite/deps_ssr/react-dom_server.js:4270:13)
+      at retryNode (/Users/am/Coding/starters/zero-starter/apps/web/node_modules/.vite/deps_ssr/react-dom_server.js:4946:43)
+      at renderNodeDestructive (/Users/am/Coding/starters/zero-starter/apps/web/node_modules/.vite/deps_ssr/react-dom_server.js:4906:270)
+      at finishFunctionComponent (/Users/am/Coding/starters/zero-starter/apps/web/node_modules/.vite/deps_ssr/react-dom_server.js:3993:238)
+      at renderElement (/Users/am/Coding/starters/zero-starter/apps/web/node_modules/.vite/deps_ssr/react-dom_server.js:4270:13)
+      at retryNode (/Users/am/Coding/starters/zero-starter/apps/web/node_modules/.vite/deps_ssr/react-dom_server.js:4946:43),
   status: 500,
   statusText: undefined,
   headers: undefined,
@@ -43,13 +29,14 @@ Error: Could not find module root given file: "/Users/am/Coding/starters/zero-st
   body: undefined,
   unhandled: true
 }
+
 ```
 
 ### Vite Pre-bundle Errors
 
 [Optimizer behaviour change leading to errors](https://github.com/vitejs/vite/issues/20867)
 
-- `Error: There is a new version of the pre-bundle for "/Users/am/Coding/starters/zero-starter/apps/web/node_modules/.vite/deps_ssr/@rocicorp_zero_react.js?v=dd13f336", a page reload is going to ask for it.` - need to downgrade to vite `7.1.2`
+- `Error: There is a new version of the pre-bundle for "/Users/am/Coding/starters/zero-starter/apps/web/node_modules/.vite/deps_ssr/@rocicorp_zero_react.js?v=dd13f336", a page reload is going to ask for it.` - need to downgrade to vite `7.1.2` if this persists.
 
 ### Others
 

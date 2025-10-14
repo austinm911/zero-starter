@@ -7,12 +7,6 @@ import tsconfigPaths from 'vite-tsconfig-paths'
 
 export default defineConfig({
 	envDir: '../..',
-	// This will show more of the stack trace of `Internal server error: __filename is not defined`
-	define: {
-		// Polyfill Node.js globals for Cloudflare Workers with debugging
-		__filename: 'globalThis.__polyfillFilename',
-		__dirname: 'globalThis.__polyfillDirname',
-	},
 	plugins: [
 		tsconfigPaths(),
 		tailwindcss(),
