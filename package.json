@@ -12,7 +12,7 @@
 		"build": "bun run --filter '*' build",
 		"check": "biome check --write .",
 		"check-types": "bun run --filter '*' check-types",
-		"clean": "bun run --filter '*' clean && rm -rf node_modules .turbo dist .alchemy",
+		"clean": "bun run --filter '*' clean && rm -rf node_modules bun.lock .turbo dist .alchemy",
 		"db:down": "bun run --filter @zero-starter/db db:down",
 		"db:generate": "bun run --filter @zero-starter/db db:generate",
 		"db:migrate": "bun run --filter @zero-starter/db db:migrate",

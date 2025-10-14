@@ -10,14 +10,14 @@ import { queries } from './queries.ts'
 
 export function ZeroInit({ children }: { children: React.ReactNode }) {
 	const router = useRouter()
-	const session = authClient.useSession()
+	// const session = authClient.useSession()
 
 	const opts = useMemo(() => {
 		return {
 			schema,
-			userID: session.data?.user.id ?? 'anon',
+			userID: 'anon',
 			server: clientEnv.VITE_PUBLIC_SERVER,
-			mutators: createClientMutators({ userId: session.data?.user.id ?? '' }),
+			mutators: createClientMutators({ userId: 'anon' }),
 			init: (zero: ZeroClient) => {
 				router.update({
 					context: {
@@ -32,7 +32,7 @@ export function ZeroInit({ children }: { children: React.ReactNode }) {
 				preload(zero)
 			},
 		}
-	}, [session.data?.user.id, router, session.data?.user])
+	}, [router])
 
 	return <ZeroProvider {...opts}>{children}</ZeroProvider>
 }

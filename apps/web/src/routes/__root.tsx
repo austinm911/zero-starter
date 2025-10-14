@@ -1,4 +1,4 @@
-import { Toaster } from '@repo/ui/features/ui/sonner'
+import { env as clientEnv } from '@repo/env/client'
 import {
 	createRootRouteWithContext,
 	HeadContent,
@@ -40,16 +40,11 @@ function RootDocument() {
 	return (
 		<html lang='en' className='dark'>
 			<head>
+				<link rel='preconnect' href={clientEnv.VITE_PUBLIC_SERVER} />
 				<HeadContent />
 			</head>
 			<body>
-				<div className='grid h-svh grid-rows-[auto_1fr]'>
-					<Header />
-					<Providers>
-						<Outlet />
-					</Providers>
-				</div>
-				{/* <Toaster  /> */}
+				<Outlet />
 				<TanStackRouterDevtools position='bottom-left' />
 				<Scripts />
 			</body>

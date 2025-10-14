@@ -22,7 +22,6 @@ export function createClientMutators(authData: AuthData) {
 			},
 
 			delete: async (tx: Transaction<Schema>, userId: string) => {
-				
 				await tx.mutate.user.delete({
 					id: userId,
 				})

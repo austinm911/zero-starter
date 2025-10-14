@@ -73,4 +73,8 @@ export const coreBindings = {
 	DATABASE_URL: alchemy.secret(postgresUrl),
 }
 
+console.log({
+	postgresUrl,
+})
+
 await app.finalize()

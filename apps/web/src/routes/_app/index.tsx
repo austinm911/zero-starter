@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker'
+import type { User } from '@repo/core/zero/schema.gen.ts'
 import { Button } from '@repo/ui/features/ui/button'
 import {
 	Table,
@@ -9,19 +10,15 @@ import {
 	TableRow,
 } from '@repo/ui/features/ui/table'
 import { useQuery } from '@rocicorp/zero/react'
-import { createFileRoute, useRouteContext } from '@tanstack/react-router'
+import { createFileRoute, useRouter } from '@tanstack/react-router'
 import { queries } from '@/zero/queries'
 
-export const Route = createFileRoute('/')({
+export const Route = createFileRoute('/_app/')({
 	component: HomeComponent,
 })
 
 function HomeComponent() {
-	const [users, status] = useQuery(queries.users())
-
-	if (status.type !== 'complete') {
-		return <div>Loading...</div>
-	}
+	const [users] = useQuery(queries.users())
 
 	return (
 		<div className='container mx-auto max-w-6xl px-4 py-2'>
@@ -70,7 +67,9 @@ function HomeComponent() {
 											</TableCell>
 											<TableCell>
 												{user.createdAt
-													? new Date(user.createdAt).toLocaleDateString()
+													? new Date(
+															Number(user.createdAt),
+														).toLocaleDateString()
 													: 'N/A'}
 											</TableCell>
 										</TableRow>
@@ -91,7 +90,7 @@ function HomeComponent() {
 }
 
 function AddUserButton() {
-	const { zero } = useRouteContext({ from: Route.id })
+	const { zero } = useRouter().options.context
 
 	const handleAddUser = () => {
 		zero.mutate.user.create({
@@ -112,13 +111,13 @@ function AddUserButton() {
 	)
 }
 
-function RemoveUserButton({ users }: { users: Array<{ id: string }> }) {
-	const { zero } = useRouteContext({ from: Route.id })
+function RemoveUserButton({ users }: { users: User[] }) {
+	const { zero } = useRouter().options.context
 
 	const handleRemoveUser = () => {
 		const userId = users[0]?.id
 		if (userId) {
-			zero.mutate.user.delete(userId)
+			zero.mutate.user.delete(String(userId))
 		}
 	}
 

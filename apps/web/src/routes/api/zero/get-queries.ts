@@ -1,4 +1,4 @@
-import { auth } from '@repo/core/auth/auth.ts'
+// import { auth } from '@repo/core/auth/auth.ts'
 import { schema } from '@repo/core/zero/schema.gen.ts'
 import { type ReadonlyJSONValue, withValidation } from '@rocicorp/zero'
 import { handleGetQueriesRequest } from '@rocicorp/zero/server'
@@ -10,16 +10,19 @@ const validated = Object.fromEntries(
 	Object.values(queries).map((q) => [q.queryName, withValidation(q)]),
 )
 
-export const Route = createFileRoute('/api/get-queries')({
+export const Route = createFileRoute('/api/zero/get-queries')({
 	server: {
 		handlers: {
 			POST: async ({ request }) => {
-				const session = await auth.api.getSession(request)
-				const userID = session?.user.id
-				console.log('!!!userID', userID)
+				// TODO: Add authentication
+				// const session = await auth.api.getSession(request)
+				// const userID = session?.user.id
+				// if (!session) {
+				// 	return json({ error: 'Unauthorized' }, { status: 401 })
+				// }
 				return json(
 					await handleGetQueriesRequest(
-						(name, args) => getQuery(userID, name, args),
+						(name, args) => getQuery('anon', name, args),
 						schema,
 						request,
 					),

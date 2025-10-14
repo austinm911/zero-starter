@@ -9,86 +9,116 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as ApiMutateRouteImport } from './routes/api/mutate'
-import { Route as ApiGetQueriesRouteImport } from './routes/api/get-queries'
+import { Route as AppLayoutRouteImport } from './routes/_app/layout'
+import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as ApiZeroMutateRouteImport } from './routes/api/zero/mutate'
+import { Route as ApiZeroGetQueriesRouteImport } from './routes/api/zero/get-queries'
 
-const IndexRoute = IndexRouteImport.update({
+const AppLayoutRoute = AppLayoutRouteImport.update({
+  id: '/_app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AppLayoutRoute,
+} as any)
+const ApiZeroMutateRoute = ApiZeroMutateRouteImport.update({
+  id: '/api/zero/mutate',
+  path: '/api/zero/mutate',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiMutateRoute = ApiMutateRouteImport.update({
-  id: '/api/mutate',
-  path: '/api/mutate',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiGetQueriesRoute = ApiGetQueriesRouteImport.update({
-  id: '/api/get-queries',
-  path: '/api/get-queries',
+const ApiZeroGetQueriesRoute = ApiZeroGetQueriesRouteImport.update({
+  id: '/api/zero/get-queries',
+  path: '/api/zero/get-queries',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/api/get-queries': typeof ApiGetQueriesRoute
-  '/api/mutate': typeof ApiMutateRoute
+  '/': typeof AppIndexRoute
+  '/api/zero/get-queries': typeof ApiZeroGetQueriesRoute
+  '/api/zero/mutate': typeof ApiZeroMutateRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/api/get-queries': typeof ApiGetQueriesRoute
-  '/api/mutate': typeof ApiMutateRoute
+  '/': typeof AppIndexRoute
+  '/api/zero/get-queries': typeof ApiZeroGetQueriesRoute
+  '/api/zero/mutate': typeof ApiZeroMutateRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/api/get-queries': typeof ApiGetQueriesRoute
-  '/api/mutate': typeof ApiMutateRoute
+  '/_app': typeof AppLayoutRouteWithChildren
+  '/_app/': typeof AppIndexRoute
+  '/api/zero/get-queries': typeof ApiZeroGetQueriesRoute
+  '/api/zero/mutate': typeof ApiZeroMutateRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/get-queries' | '/api/mutate'
+  fullPaths: '/' | '/api/zero/get-queries' | '/api/zero/mutate'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/get-queries' | '/api/mutate'
-  id: '__root__' | '/' | '/api/get-queries' | '/api/mutate'
+  to: '/' | '/api/zero/get-queries' | '/api/zero/mutate'
+  id:
+    | '__root__'
+    | '/_app'
+    | '/_app/'
+    | '/api/zero/get-queries'
+    | '/api/zero/mutate'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  ApiGetQueriesRoute: typeof ApiGetQueriesRoute
-  ApiMutateRoute: typeof ApiMutateRoute
+  AppLayoutRoute: typeof AppLayoutRouteWithChildren
+  ApiZeroGetQueriesRoute: typeof ApiZeroGetQueriesRoute
+  ApiZeroMutateRoute: typeof ApiZeroMutateRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof AppLayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app/': {
+      id: '/_app/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppLayoutRoute
+    }
+    '/api/zero/mutate': {
+      id: '/api/zero/mutate'
+      path: '/api/zero/mutate'
+      fullPath: '/api/zero/mutate'
+      preLoaderRoute: typeof ApiZeroMutateRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/mutate': {
-      id: '/api/mutate'
-      path: '/api/mutate'
-      fullPath: '/api/mutate'
-      preLoaderRoute: typeof ApiMutateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/get-queries': {
-      id: '/api/get-queries'
-      path: '/api/get-queries'
-      fullPath: '/api/get-queries'
-      preLoaderRoute: typeof ApiGetQueriesRouteImport
+    '/api/zero/get-queries': {
+      id: '/api/zero/get-queries'
+      path: '/api/zero/get-queries'
+      fullPath: '/api/zero/get-queries'
+      preLoaderRoute: typeof ApiZeroGetQueriesRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
+interface AppLayoutRouteChildren {
+  AppIndexRoute: typeof AppIndexRoute
+}
+
+const AppLayoutRouteChildren: AppLayoutRouteChildren = {
+  AppIndexRoute: AppIndexRoute,
+}
+
+const AppLayoutRouteWithChildren = AppLayoutRoute._addFileChildren(
+  AppLayoutRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  ApiGetQueriesRoute: ApiGetQueriesRoute,
-  ApiMutateRoute: ApiMutateRoute,
+  AppLayoutRoute: AppLayoutRouteWithChildren,
+  ApiZeroGetQueriesRoute: ApiZeroGetQueriesRoute,
+  ApiZeroMutateRoute: ApiZeroMutateRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

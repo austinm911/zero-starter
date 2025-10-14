@@ -45,6 +45,7 @@
 		"@types/react": "catalog:types",
 		"@types/react-dom": "catalog:types",
 		"@vitejs/plugin-react": "catalog:frontend",
+		"@cloudflare/workers-types": "catalog:types",
 		"alchemy": "^0.73.1",
 		"@types/pg": "catalog:types",
 		"jsdom": "^27.0.0",
