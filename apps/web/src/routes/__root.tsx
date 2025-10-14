@@ -49,7 +49,7 @@ function RootDocument() {
 						<Outlet />
 					</Providers>
 				</div>
-				<Toaster richColors />
+				{/* <Toaster  /> */}
 				<TanStackRouterDevtools position='bottom-left' />
 				<Scripts />
 			</body>

@@ -11,6 +11,7 @@
 		"serve": "vite preview"
 	},
 	"dependencies": {
+		"@dotenvx/dotenvx": "^1.51.0",
 		"@repo/core": "workspace:*",
 		"@repo/env": "workspace:*",
 		"@repo/ui": "workspace:*",
@@ -19,12 +20,12 @@
 		"@tanstack/react-form": "catalog:frontend",
 		"@tanstack/react-router": "catalog:frontend",
 		"@tanstack/react-start": "catalog:frontend",
-		"effect": "catalog:",
 		"class-variance-authority": "catalog:ui",
 		"clsx": "catalog:ui",
-		"postgres": "catalog:backend",
+		"effect": "catalog:",
 		"lucide-react": "catalog:ui",
 		"next-themes": "catalog:ui",
+		"postgres": "catalog:backend",
 		"radix-ui": "catalog:ui",
 		"react": "catalog:frontend",
 		"react-dom": "catalog:frontend",
