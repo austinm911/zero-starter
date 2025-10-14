@@ -47,6 +47,8 @@ Error: Could not find module root given file: "/Users/am/Coding/starters/zero-st
 
 ### Vite Pre-bundle Errors
 
+[Optimizer behaviour change leading to errors](https://github.com/vitejs/vite/issues/20867)
+
 - `Error: There is a new version of the pre-bundle for "/Users/am/Coding/starters/zero-starter/apps/web/node_modules/.vite/deps_ssr/@rocicorp_zero_react.js?v=dd13f336", a page reload is going to ask for it.` - need to downgrade to vite `7.1.2`
 
 ### Others
